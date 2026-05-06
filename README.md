@@ -1,285 +1,232 @@
-# ⭐ StreamGraph AI
+# 🚀 StreamGraph AI
 
-### Multi-Agent AI System for Business Idea Analysis
+StreamGraph AI is a modular, high-performance multi-agent orchestration system designed for deep business analysis, reasoning, and synthesis using stateful workflows, parallel AI agents, and real-time streaming responses.
 
----
-
-## 🔍 Problem Statement
-
-Most AI systems today fail at **serious decision-making tasks** like business analysis.
-
-They typically fall into three categories:
+It combines LangGraph orchestration, Groq LLM inference, and ChromaDB semantic memory with a FastAPI + Streamlit interface for real-time interactive AI systems.
 
 ---
 
-### ❌ Chat Systems
+# 📌 Key Features
 
-* Fast responses
-* Good UX
-
-But:
-
-* No structured reasoning
-* No decomposition of problems
-* Shallow outputs
-
----
-
-### ❌ Agent Systems
-
-* Step-by-step workflows
-* Better reasoning
-
-But:
-
-* Slow
-* No real-time interaction
-* Poor user experience
+* ⚡ Real-time streaming responses via WebSockets / SSE
+* 🧠 Multi-agent reasoning system (Market, SWOT, Finance, Strategy agents)
+* 🔁 Stateful DAG orchestration using LangGraph
+* ⚙️ Parallel execution with asyncio.gather
+* 💾 Semantic memory using ChromaDB
+* 🔍 Intent-based routing (Simple Chat vs Deep Analysis)
+* 🚀 Fast inference powered by Groq (Llama 3.1)
+* 📊 Structured business intelligence generation
 
 ---
 
-### ❌ Memory Systems
+# 🏗️ System Architecture
 
-* Store past data
+StreamGraph AI follows a layered architecture:
 
-But:
+## 1. Interface Layer
 
-* No planning
-* No structured analysis
+* Streamlit frontend
+* FastAPI backend
+* WebSockets / SSE streaming for live updates
 
----
+## 2. Routing Layer (Planner)
 
-## ⚠️ Core Problem
+Classifies user intent:
 
-**How do we build an AI system that can:**
+* Simple Mode → Direct LLM response
+* Analysis Mode → Full multi-agent orchestration
 
-* Understand complex business ideas
-* Break them into structured components
-* Analyze them using specialized agents
-* Deliver both fast and deep responses
+## 3. Orchestration Layer (LangGraph)
 
----
+Stateful DAG execution
 
-## 💡 Solution — StreamGraph AI
+Parallel agent execution:
 
-StreamGraph AI is a **multi-agent AI system** that:
+* Market Agent
+* SWOT Agent
+* Financial Agent
 
-* ⚡ Responds quickly like a chat system
-* 🧠 Thinks step-by-step like an agent system
-* 🤖 Uses specialized agents for deep analysis
+Aggregation via Strategy Agent
 
----
+## 4. Intelligence & Memory Layer
 
-## 🧠 Core Idea
-
-**Fast Response → Structured Planning → Multi-Agent Execution → Aggregated Insight**
-
----
-
-## 🤖 Multi-Agent System
-
-Instead of one LLM doing everything, the system uses **specialized agents**:
+* Groq LLM (Llama 3.1) for inference
+* ChromaDB for semantic memory retrieval
+* Stores reusable “Idea Fragments”
 
 ---
 
-### 🧩 Agents Overview
+# 🔄 Execution Flow
 
-#### 1. Market Research Agent
+User Query
+↓
+Streamlit UI
+↓
+FastAPI Gateway
+↓
+Planner (Intent Classification)
+↓
 
-* Validates demand
-* Identifies trends
-* Analyzes competitors
+```
+┌───────────────────────────────┐
+│ Simple Mode → LLM Response    │
+│ Analysis Mode → LangGraph DAG │
+└───────────────────────────────┘
+```
+
+↓
+Parallel Agents Execution
+(Market | SWOT | Finance)
+↓
+State Aggregation (Strategy Agent)
+↓
+Streaming Response to UI
 
 ---
 
-#### 2. SWOT Agent
+# 🧠 Multi-Agent System
 
-* Strengths
-* Weaknesses
-* Opportunities
-* Threats
+## 📊 Market Agent
 
----
+* Market trends analysis
+* Competitive landscape research
+* Demand estimation
 
-#### 3. Financial Agent
+## ⚖️ SWOT Agent
 
+* Strengths, Weaknesses, Opportunities, Threats
+* Structured strategic insights
+
+## 💰 Financial Agent
+
+* Revenue modeling
 * Cost estimation
-* Pricing strategy
-* Revenue projections
+* Profitability assumptions
+
+## 🧩 Strategy Agent (Aggregator)
+
+* Combines all outputs
+* Generates final business insight report
 
 ---
 
-#### 4. User Persona Agent
+# ⚙️ Tech Stack
 
-* Target audience
-* Pain points
-* Behavior insights
+| Layer         | Technology       |
+| ------------- | ---------------- |
+| Frontend      | Streamlit        |
+| Backend       | FastAPI          |
+| Orchestration | LangGraph        |
+| LLM Inference | Groq (Llama 3.1) |
+| Memory        | ChromaDB         |
+| Concurrency   | asyncio          |
+| Streaming     | WebSockets / SSE |
 
 ---
 
-#### 5. Strategy Agent (Aggregator)
+# 🧩 Core Design Principles
 
-* Combines outputs from all agents
-* Produces final structured response
+* Stateful DAG Execution
+* Asynchronous Concurrency
+* Low-latency inference design
+* Modular agent architecture
+* Memory-augmented reasoning
+* Streaming-first UX
 
 ---
 
-## 🧠 System Flow
+# 🗂️ Project Structure
 
-```text
-User Input
-   ↓
-Chat Engine
-   ↓
-Planner (decides execution strategy)
-   ↓
-Orchestrator
-   ↓
-Multi-Agent Execution
-   ↓
-Strategy Agent (aggregation)
-   ↓
-Final Response
 ```
-
----
-
-## 🔀 Execution Modes
-
-### 🟢 Simple Mode
-
-* Direct LLM response
-* Used for basic queries
-
----
-
-### 🔵 Analysis Mode
-
-* Planner activates agents
-* Multi-step reasoning
-* Structured output
-
----
-
-### 🟣 Hybrid Mode
-
-1. Fast initial response
-2. Background agent execution
-3. Enhanced answer returned
-
----
-
-## 🏗️ System Architecture
-
-```text
-Streamlit (UI Layer)
-   ↓
-FastAPI (API Layer)
-   ↓
-Chat Engine (Domain Logic)
-   ↓
-Planner
-   ↓
-Orchestrator
-   ↓
-Agents (Market, SWOT, Finance, Persona)
-   ↓
-Strategy Agent (Aggregator)
-   ↓
-LLM Service (Groq)
-   ↓
-Memory Layer (ChromaDB)
-```
-
----
-
-## 🧱 Project Structure
-
-```bash
-backend/
+streamgraph-ai/
 │
-├── main.py
+├── backend/
+│   ├── api/              # FastAPI routes
+│   ├── core/             # Config & utilities
+│   ├── orchestrator/     # LangGraph workflows
+│   ├── agents/           # Market, SWOT, Finance agents
+│   ├── memory/           # ChromaDB integration
+│   └── planner/          # Intent routing logic
 │
-├── api/
-│   └── v1/
-│       └── chat.py
-│
-├── core/
-│   └── config.py
+├── frontend/
+│   └── streamlit_app.py
 │
 ├── services/
-│   └── llm_service.py
+│   ├── llm_service.py    # Groq integration
+│   ├── streaming.py      # SSE/WebSocket handlers
 │
-├── domain/
-│   ├── chat_engine.py
-│   ├── planner.py
-│   ├── orchestrator.py
-│   └── agents/
-│       ├── market_agent.py
-│       ├── swot_agent.py
-│       ├── finance_agent.py
-│       ├── persona_agent.py
-│       └── strategy_agent.py
+├── utils/
+│   └── helpers.py
 │
-├── schemas/
-│   └── chat_schema.py
-│
-frontend/
-│   └── app.py
+├── .env
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-## ⚙️ Tech Stack
+# 🚀 Getting Started
 
-### Backend
+## 1. Clone Repository
 
-* FastAPI
-* LangChain
-* LangGraph
+```bash
+git clone https://github.com/your-repo/streamgraph-ai.git
+cd streamgraph-ai
+```
 
----
+## 2. Install Dependencies
 
-### Frontend
+```bash
+pip install -r requirements.txt
+```
 
-* Streamlit
+## 3. Setup Environment Variables
 
----
+```bash
+GROQ_API_KEY=your_key_here
+CHROMA_DB_PATH=./chroma
+```
 
-### LLM
+## 4. Run Backend
 
-* Groq API
+```bash
+uvicorn backend.api.main:app --reload
+```
 
----
+## 5. Run Frontend
 
-### Memory
-
-* ChromaDB
-
----
-
-## ⚡ Key Capabilities
-
-* Multi-agent architecture
-* Structured business analysis
-* Planner-driven execution
-* Clean separation of concerns
-* Extensible system design
+```bash
+streamlit run frontend/streamlit_app.py
+```
 
 ---
 
-## ⚠️ Design Trade-offs
+# 📈 Future Improvements
 
-* Multi-agent systems increase latency
-* Requires careful orchestration
-* Prompt design impacts output quality
-* Streamlit limits advanced UI interactions
+* Tool-augmented agents (web search, APIs, scraping)
+* Redis caching layer for performance optimization
+* Observability (OpenTelemetry + tracing)
+* Multi-session memory isolation
+* Agent self-reflection loops
+* Kubernetes deployment support
 
 ---
 
-## ▶️ Run Locally
+# 🧠 Why StreamGraph AI?
 
-### 1. Setup environment
+Most AI apps are:
+
+❌ Single LLM call wrappers
+
+StreamGraph AI is:
+
+✅ A stateful multi-agent reasoning system with memory, parallelism, and real-time streaming
+
+---
+
+# ▶️ Run Locally
+
+## 1. Setup environment
 
 ```bash
 python -m venv venv
@@ -287,25 +234,19 @@ source venv/bin/activate  # or Windows equivalent
 pip install -r requirements.txt
 ```
 
----
-
-### 2. Add environment variables
+## 2. Add environment variables
 
 ```bash
 GROQ_API_KEY=your_api_key_here
 ```
 
----
-
-### 3. Run backend
+## 3. Run backend
 
 ```bash
 uvicorn backend.main:app --reload
 ```
 
----
-
-### 4. Run frontend
+## 4. Run frontend
 
 ```bash
 streamlit run frontend/app.py
@@ -313,7 +254,7 @@ streamlit run frontend/app.py
 
 ---
 
-## 🧠 System Requirements
+# 🧠 System Requirements
 
 * RAM: 8GB+
 * CPU: i5 (10th gen or above)
@@ -321,7 +262,7 @@ streamlit run frontend/app.py
 
 ---
 
-## 🚀 Future Roadmap
+# 🚀 Future Roadmap
 
 * Advanced planning (LLM-based planner)
 * Tool integration (web search, APIs)
@@ -331,10 +272,8 @@ streamlit run frontend/app.py
 
 ---
 
-## 🧑‍💻 Author
+# 🧑‍💻 Author
 
 Tushar Pathak
 
 Building intelligent systems that analyze, reason, and make structured decisions.
-
----
