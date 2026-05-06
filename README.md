@@ -1,4 +1,5 @@
-# ⭐ StreamGraph AI  
+# ⭐ StreamGraph AI
+
 ### Real-Time AI that Responds Instantly and Plans Step-by-Step
 
 ---
@@ -9,39 +10,45 @@ While building AI systems, we discovered a major limitation:
 
 Most AI tools force a trade-off:
 
-- ⚡ Fast responses → but shallow reasoning  
-- 🧠 Deep reasoning → but slow and blocking  
+* ⚡ Fast responses → but shallow reasoning
+* 🧠 Deep reasoning → but slow and blocking
 
 ---
 
 ### ❌ Chat Systems
-- Instant responses  
-- Smooth UX  
+
+* Instant responses
+* Smooth UX
 
 But:
-- No planning  
-- No deep reasoning  
-- Stateless  
+
+* No planning
+* No deep reasoning
+* Stateless
 
 ---
 
 ### ❌ Agent Systems
-- Step-by-step thinking  
-- Structured workflows  
+
+* Step-by-step thinking
+* Structured workflows
 
 But:
-- Slow  
-- No streaming  
-- Poor interactivity  
+
+* Slow
+* No streaming
+* Poor interactivity
 
 ---
 
 ### ❌ Memory Systems
-- Remember past data  
+
+* Remember past data
 
 But:
-- Don’t plan  
-- Don’t reason deeply  
+
+* Don’t plan
+* Don’t reason deeply
 
 ---
 
@@ -55,9 +62,10 @@ But:
 
 We built **StreamGraph AI**, a hybrid system that combines:
 
-- ⚡ Real-time streaming responses  
-- 🧠 Persistent memory (local + scalable)  
-- 🤖 Agent-based planning and execution  
+* ⚡ Real-time response handling
+* 🧠 Persistent memory (local + scalable)
+* 🤖 Agent-based planning and execution
+* 🖥️ Lightweight interactive UI
 
 ---
 
@@ -71,10 +79,10 @@ We built **StreamGraph AI**, a hybrid system that combines:
 
 Instead of giving one-shot answers, the system:
 
-1. Understands the task  
-2. Creates a structured plan  
-3. Executes it using agents  
-4. Improves the answer progressively  
+1. Understands the task
+2. Creates a structured plan
+3. Executes it using agents
+4. Improves the answer progressively
 
 ---
 
@@ -82,22 +90,24 @@ Instead of giving one-shot answers, the system:
 
 The Planning Agent is responsible for:
 
-- Breaking problems into steps  
-- Deciding execution flow  
-- Coordinating agents  
+* Breaking problems into steps
+* Deciding execution flow
+* Coordinating agents
 
 ---
 
 ### 🧠 Example
 
 **User Input:**
+
 ```
 Start a SaaS business
 ```
 
 ---
 
-### Step 1: Instant Response (Streaming)
+### Step 1: Instant Response
+
 ```
 Here’s a quick idea: AI-powered resume optimizer...
 ```
@@ -105,6 +115,7 @@ Here’s a quick idea: AI-powered resume optimizer...
 ---
 
 ### Step 2: Plan Generation
+
 ```
 1. Research market demand
 2. Perform SWOT analysis
@@ -115,13 +126,15 @@ Here’s a quick idea: AI-powered resume optimizer...
 ---
 
 ### Step 3: Execution
-- Research Agent  
-- SWOT Agent  
-- Financial Agent  
+
+* Research Agent
+* SWOT Agent
+* Financial Agent
 
 ---
 
 ### Step 4: Final Output
+
 ```
 Here’s a detailed breakdown with insights, risks, and projections...
 ```
@@ -131,9 +144,9 @@ Here’s a detailed breakdown with insights, risks, and projections...
 ## 🏗️ System Architecture
 
 ```
-Frontend (Streaming Chat UI)
+Streamlit UI (Frontend)
 ↓
-FastAPI Backend
+FastAPI Backend (API Layer)
 ↓
 Memory Layer (ChromaDB + Short-term)
 ↓
@@ -143,7 +156,7 @@ Planning Agent (LangChain)
 ↓
 Execution Agents
 ↓
-Groq LLM (Streaming)
+LLM (Groq API)
 ↓
 Memory Write-back
 ```
@@ -155,34 +168,34 @@ Memory Write-back
 ### 🟢 Chat Mode (Fast)
 
 ```
-User → Memory → LLM → Streaming
+User → FastAPI → LLM → Response → Streamlit UI
 ```
 
-- Instant  
-- No planning  
-- Best for simple queries  
+* Instant
+* No planning
+* Best for simple queries
 
 ---
 
 ### 🔵 Planning Mode (Deep Reasoning)
 
 ```
-User → Planning Agent → Execution Agents → LLM
+User → FastAPI → Planning Agent → Execution Agents → LLM
 ```
 
-- Step-by-step reasoning  
-- Structured outputs  
-- Used for complex tasks  
+* Step-by-step reasoning
+* Structured outputs
+* Used for complex tasks
 
 ---
 
 ### 🟣 Hybrid Mode (Core Feature)
 
 ```
-1. Immediate response (streamed)
-2. Planning runs in background
+1. Immediate response (returned to Streamlit)
+2. Planning runs in backend
 3. Agents execute steps
-4. Enhanced answer appended
+4. Enhanced answer updated in UI
 ```
 
 ---
@@ -190,13 +203,15 @@ User → Planning Agent → Execution Agents → LLM
 ## 🔁 Full System Flow
 
 ```
-User Input
+User Input (Streamlit)
+↓
+API Call (FastAPI)
 ↓
 Memory Retrieval (ChromaDB)
 ↓
 Complexity Detection
 ↓
-Fast Streamed Response
+Fast Response
 ↓
 Planning Agent (if needed)
 ↓
@@ -212,86 +227,107 @@ Memory Storage
 ## 🧠 Memory System
 
 ### Short-Term Memory
-- Stores recent chat history  
-- Maintains conversational context  
+
+* Stores recent chat history
+* Maintains conversational context
 
 ---
 
 ### Long-Term Memory (ChromaDB)
-- Stores embeddings  
-- Enables semantic search  
-- Runs locally  
+
+* Stores embeddings
+* Enables semantic search
+* Runs locally
 
 ---
 
-## ⚡ Streaming (Core UX)
+## ⚡ Interaction Model
 
-- Tokens are streamed in real-time  
-- Built using FastAPI + SSE  
-
----
-
-### Hybrid Advantage
-
-```
-Quick Answer → Immediate
-Deep Analysis → Added Later
-```
+* FastAPI handles all AI logic and orchestration
+* Streamlit provides a simple interactive UI
+* Responses are returned instantly and updated progressively
 
 ---
 
 ## 🧰 Tech Stack
 
 ### Backend
-- FastAPI  
-- LangGraph  
-- LangChain  
 
----
-
-### Memory
-- ChromaDB  
-- Redis (optional)  
-
----
-
-### LLM
-- Groq API  
+* FastAPI
+* LangGraph
+* LangChain
 
 ---
 
 ### Frontend
-- Next.js / React  
-- WebSockets / SSE  
+
+* Streamlit
+
+---
+
+### Memory
+
+* ChromaDB
+* Redis (optional)
+
+---
+
+### LLM
+
+* Groq API
 
 ---
 
 ## 🚀 What Makes StreamGraph AI Strong
 
-- Real-time streaming responses  
-- Step-by-step planning via agents  
-- Hybrid execution (fast + deep reasoning)  
-- Local-first memory with ChromaDB  
-- Scalable architecture  
+* Clean separation of UI and backend
+* Step-by-step planning via agents
+* Hybrid execution (fast + deep reasoning)
+* Local-first memory with ChromaDB
+* Rapid prototyping with Streamlit
 
 ---
 
 ## ⚠️ Design Trade-offs
 
-- Planning improves quality but adds latency  
-- Memory improves context but requires filtering  
-- Hybrid mode must balance speed vs depth  
+* Streamlit limits real-time streaming UX
+* Planning improves quality but adds latency
+* Memory improves context but requires filtering
+* Hybrid mode must balance speed vs depth
 
 ---
 
 ## ▶️ Run Locally
 
-```bash
-git clone https://github.com/pathrey/StreamGraph-ai.git
-cd StreamGraph-ai
+### 1. Clone repo
 
+```bash
+git clone https://github.com/<your-username>/streamgraph-ai.git
+cd streamgraph-ai
+```
+
+---
+
+### 2. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+---
+
+### 3. Run FastAPI backend
+
+```bash
 uvicorn main:app --reload
+```
+
+---
+
+### 4. Run Streamlit UI
+
+```bash
+streamlit run app.py
 ```
 
 ---
@@ -322,7 +358,10 @@ Building AI systems that don’t just respond—but plan, reason, and evolve in 
 
 ## 🔮 Future Improvements
 
+* True streaming support in UI
 * Tool integrations (APIs, scraping)
 * Smarter planning strategies
 * Memory ranking and filtering
 * Agent reasoning visualization
+
+---
