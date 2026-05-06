@@ -1,261 +1,242 @@
 # ⭐ StreamGraph AI
 
-### Real-Time AI that Responds Instantly and Plans Step-by-Step
+### Multi-Agent AI System for Business Idea Analysis
 
 ---
 
-## 🔍 The Problem We Ran Into
+## 🔍 Problem Statement
 
-While building AI systems, we discovered a major limitation:
+Most AI systems today fail at **serious decision-making tasks** like business analysis.
 
-Most AI tools force a trade-off:
-
-* ⚡ Fast responses → but shallow reasoning
-* 🧠 Deep reasoning → but slow and blocking
+They typically fall into three categories:
 
 ---
 
 ### ❌ Chat Systems
 
-* Instant responses
-* Smooth UX
+* Fast responses
+* Good UX
 
 But:
 
-* No planning
-* No deep reasoning
-* Stateless
+* No structured reasoning
+* No decomposition of problems
+* Shallow outputs
 
 ---
 
 ### ❌ Agent Systems
 
-* Step-by-step thinking
-* Structured workflows
+* Step-by-step workflows
+* Better reasoning
 
 But:
 
 * Slow
-* No streaming
-* Poor interactivity
+* No real-time interaction
+* Poor user experience
 
 ---
 
 ### ❌ Memory Systems
 
-* Remember past data
+* Store past data
 
 But:
 
-* Don’t plan
-* Don’t reason deeply
+* No planning
+* No structured analysis
 
 ---
 
-### ⚠️ The Real Problem
+## ⚠️ Core Problem
 
-**How do we build an AI that can respond instantly, plan intelligently, and improve its answers step-by-step—without breaking user experience?**
+**How do we build an AI system that can:**
 
----
-
-## 💡 Our Approach
-
-We built **StreamGraph AI**, a hybrid system that combines:
-
-* ⚡ Real-time response handling
-* 🧠 Persistent memory (local + scalable)
-* 🤖 Agent-based planning and execution
-* 🖥️ Lightweight interactive UI
+* Understand complex business ideas
+* Break them into structured components
+* Analyze them using specialized agents
+* Deliver both fast and deep responses
 
 ---
 
-### 🧠 Core Idea
+## 💡 Solution — StreamGraph AI
 
-**Respond fast → Plan deeply → Improve continuously**
+StreamGraph AI is a **multi-agent AI system** that:
 
----
-
-## 🎯 Key Capability: Planning + Step-by-Step Reasoning
-
-Instead of giving one-shot answers, the system:
-
-1. Understands the task
-2. Creates a structured plan
-3. Executes it using agents
-4. Improves the answer progressively
+* ⚡ Responds quickly like a chat system
+* 🧠 Thinks step-by-step like an agent system
+* 🤖 Uses specialized agents for deep analysis
 
 ---
 
-## 🤖 Planning Agent (Core Innovation)
+## 🧠 Core Idea
 
-The Planning Agent is responsible for:
-
-* Breaking problems into steps
-* Deciding execution flow
-* Coordinating agents
+**Fast Response → Structured Planning → Multi-Agent Execution → Aggregated Insight**
 
 ---
 
-### 🧠 Example
+## 🤖 Multi-Agent System
 
-**User Input:**
-
-```
-Start a SaaS business
-```
+Instead of one LLM doing everything, the system uses **specialized agents**:
 
 ---
 
-### Step 1: Instant Response
+### 🧩 Agents Overview
 
-```
-Here’s a quick idea: AI-powered resume optimizer...
-```
+#### 1. Market Research Agent
 
----
-
-### Step 2: Plan Generation
-
-```
-1. Research market demand
-2. Perform SWOT analysis
-3. Estimate costs
-4. Define target audience
-```
+* Validates demand
+* Identifies trends
+* Analyzes competitors
 
 ---
 
-### Step 3: Execution
+#### 2. SWOT Agent
 
-* Research Agent
-* SWOT Agent
-* Financial Agent
-
----
-
-### Step 4: Final Output
-
-```
-Here’s a detailed breakdown with insights, risks, and projections...
-```
+* Strengths
+* Weaknesses
+* Opportunities
+* Threats
 
 ---
 
-## 🏗️ System Architecture
+#### 3. Financial Agent
 
-```
-Streamlit UI (Frontend)
-↓
-FastAPI Backend (API Layer)
-↓
-Memory Layer (ChromaDB + Short-term)
-↓
-LangGraph Orchestrator
-↓
-Planning Agent (LangChain)
-↓
-Execution Agents
-↓
-LLM (Groq API)
-↓
-Memory Write-back
+* Cost estimation
+* Pricing strategy
+* Revenue projections
+
+---
+
+#### 4. User Persona Agent
+
+* Target audience
+* Pain points
+* Behavior insights
+
+---
+
+#### 5. Strategy Agent (Aggregator)
+
+* Combines outputs from all agents
+* Produces final structured response
+
+---
+
+## 🧠 System Flow
+
+```text
+User Input
+   ↓
+Chat Engine
+   ↓
+Planner (decides execution strategy)
+   ↓
+Orchestrator
+   ↓
+Multi-Agent Execution
+   ↓
+Strategy Agent (aggregation)
+   ↓
+Final Response
 ```
 
 ---
 
 ## 🔀 Execution Modes
 
-### 🟢 Chat Mode (Fast)
+### 🟢 Simple Mode
 
-```
-User → FastAPI → LLM → Response → Streamlit UI
-```
-
-* Instant
-* No planning
-* Best for simple queries
+* Direct LLM response
+* Used for basic queries
 
 ---
 
-### 🔵 Planning Mode (Deep Reasoning)
+### 🔵 Analysis Mode
 
-```
-User → FastAPI → Planning Agent → Execution Agents → LLM
-```
-
-* Step-by-step reasoning
-* Structured outputs
-* Used for complex tasks
+* Planner activates agents
+* Multi-step reasoning
+* Structured output
 
 ---
 
-### 🟣 Hybrid Mode (Core Feature)
+### 🟣 Hybrid Mode
 
-```
-1. Immediate response (returned to Streamlit)
-2. Planning runs in backend
-3. Agents execute steps
-4. Enhanced answer updated in UI
-```
+1. Fast initial response
+2. Background agent execution
+3. Enhanced answer returned
 
 ---
 
-## 🔁 Full System Flow
+## 🏗️ System Architecture
 
-```
-User Input (Streamlit)
-↓
-API Call (FastAPI)
-↓
-Memory Retrieval (ChromaDB)
-↓
-Complexity Detection
-↓
-Fast Response
-↓
-Planning Agent (if needed)
-↓
-Execution Agents
-↓
-Enhanced Answer
-↓
-Memory Storage
+```text
+Streamlit (UI Layer)
+   ↓
+FastAPI (API Layer)
+   ↓
+Chat Engine (Domain Logic)
+   ↓
+Planner
+   ↓
+Orchestrator
+   ↓
+Agents (Market, SWOT, Finance, Persona)
+   ↓
+Strategy Agent (Aggregator)
+   ↓
+LLM Service (Groq)
+   ↓
+Memory Layer (ChromaDB)
 ```
 
 ---
 
-## 🧠 Memory System
+## 🧱 Project Structure
 
-### Short-Term Memory
-
-* Stores recent chat history
-* Maintains conversational context
+```bash
+backend/
+│
+├── main.py
+│
+├── api/
+│   └── v1/
+│       └── chat.py
+│
+├── core/
+│   └── config.py
+│
+├── services/
+│   └── llm_service.py
+│
+├── domain/
+│   ├── chat_engine.py
+│   ├── planner.py
+│   ├── orchestrator.py
+│   └── agents/
+│       ├── market_agent.py
+│       ├── swot_agent.py
+│       ├── finance_agent.py
+│       ├── persona_agent.py
+│       └── strategy_agent.py
+│
+├── schemas/
+│   └── chat_schema.py
+│
+frontend/
+│   └── app.py
+```
 
 ---
 
-### Long-Term Memory (ChromaDB)
-
-* Stores embeddings
-* Enables semantic search
-* Runs locally
-
----
-
-## ⚡ Interaction Model
-
-* FastAPI handles all AI logic and orchestration
-* Streamlit provides a simple interactive UI
-* Responses are returned instantly and updated progressively
-
----
-
-## 🧰 Tech Stack
+## ⚙️ Tech Stack
 
 ### Backend
 
 * FastAPI
-* LangGraph
 * LangChain
+* LangGraph
 
 ---
 
@@ -265,74 +246,50 @@ Memory Storage
 
 ---
 
-### Memory
-
-* ChromaDB
-* Redis (optional)
-
----
-
 ### LLM
 
 * Groq API
 
 ---
 
-## 🚀 What Makes StreamGraph AI Strong
+### Memory
 
-* Clean separation of UI and backend
-* Step-by-step planning via agents
-* Hybrid execution (fast + deep reasoning)
-* Local-first memory with ChromaDB
-* Rapid prototyping with Streamlit
+* ChromaDB
+
+---
+
+## ⚡ Key Capabilities
+
+* Multi-agent architecture
+* Structured business analysis
+* Planner-driven execution
+* Clean separation of concerns
+* Extensible system design
 
 ---
 
 ## ⚠️ Design Trade-offs
 
-* Streamlit limits real-time streaming UX
-* Planning improves quality but adds latency
-* Memory improves context but requires filtering
-* Hybrid mode must balance speed vs depth
+* Multi-agent systems increase latency
+* Requires careful orchestration
+* Prompt design impacts output quality
+* Streamlit limits advanced UI interactions
 
 ---
 
 ## ▶️ Run Locally
 
-### 1. Clone repo
+### 1. Setup environment
 
 ```bash
-git clone https://github.com/<your-username>/streamgraph-ai.git
-cd streamgraph-ai
-```
-
----
-
-### 2. Install dependencies
-
-```bash
+python -m venv venv
+source venv/bin/activate  # or Windows equivalent
 pip install -r requirements.txt
 ```
 
 ---
 
-### 3. Run FastAPI backend
-
-```bash
-uvicorn main:app --reload
-```
-
----
-
-### 4. Run Streamlit UI
-
-```bash
-streamlit run app.py
-```
-
----
-
-## 🔑 Environment Variables
+### 2. Add environment variables
 
 ```bash
 GROQ_API_KEY=your_api_key_here
@@ -340,11 +297,37 @@ GROQ_API_KEY=your_api_key_here
 
 ---
 
+### 3. Run backend
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+---
+
+### 4. Run frontend
+
+```bash
+streamlit run frontend/app.py
+```
+
+---
+
 ## 🧠 System Requirements
 
 * RAM: 8GB+
-* CPU: Modern multi-core
+* CPU: i5 (10th gen or above)
 * GPU: Not required
+
+---
+
+## 🚀 Future Roadmap
+
+* Advanced planning (LLM-based planner)
+* Tool integration (web search, APIs)
+* Memory ranking and retrieval optimization
+* Real-time streaming improvements
+* Agent evaluation and scoring
 
 ---
 
@@ -352,16 +335,6 @@ GROQ_API_KEY=your_api_key_here
 
 Tushar Pathak
 
-Building AI systems that don’t just respond—but plan, reason, and evolve in real time.
-
----
-
-## 🔮 Future Improvements
-
-* True streaming support in UI
-* Tool integrations (APIs, scraping)
-* Smarter planning strategies
-* Memory ranking and filtering
-* Agent reasoning visualization
+Building intelligent systems that analyze, reason, and make structured decisions.
 
 ---
