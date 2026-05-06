@@ -1,8 +1,3 @@
-You’re right—that broke mid-way. Here’s the **complete, clean, uninterrupted README.md** in proper markdown 👇
-
----
-
-```markdown
 # ⭐ StreamGraph AI  
 ### Real-Time AI that Responds Instantly and Plans Step-by-Step
 
@@ -97,30 +92,24 @@ The Planning Agent is responsible for:
 
 **User Input:**
 ```
-
 Start a SaaS business
-
 ```
 
 ---
 
 ### Step 1: Instant Response (Streaming)
 ```
-
 Here’s a quick idea: AI-powered resume optimizer...
-
 ```
 
 ---
 
 ### Step 2: Plan Generation
 ```
-
 1. Research market demand
 2. Perform SWOT analysis
 3. Estimate costs
 4. Define target audience
-
 ```
 
 ---
@@ -134,9 +123,7 @@ Here’s a quick idea: AI-powered resume optimizer...
 
 ### Step 4: Final Output
 ```
-
 Here’s a detailed breakdown with insights, risks, and projections...
-
 ```
 
 ---
@@ -144,7 +131,6 @@ Here’s a detailed breakdown with insights, risks, and projections...
 ## 🏗️ System Architecture
 
 ```
-
 Frontend (Streaming Chat UI)
 ↓
 FastAPI Backend
@@ -160,7 +146,6 @@ Execution Agents
 Groq LLM (Streaming)
 ↓
 Memory Write-back
-
 ```
 
 ---
@@ -170,9 +155,7 @@ Memory Write-back
 ### 🟢 Chat Mode (Fast)
 
 ```
-
 User → Memory → LLM → Streaming
-
 ```
 
 - Instant  
@@ -184,9 +167,7 @@ User → Memory → LLM → Streaming
 ### 🔵 Planning Mode (Deep Reasoning)
 
 ```
-
 User → Planning Agent → Execution Agents → LLM
-
 ```
 
 - Step-by-step reasoning  
@@ -198,12 +179,10 @@ User → Planning Agent → Execution Agents → LLM
 ### 🟣 Hybrid Mode (Core Feature)
 
 ```
-
 1. Immediate response (streamed)
 2. Planning runs in background
 3. Agents execute steps
 4. Enhanced answer appended
-
 ```
 
 ---
@@ -211,7 +190,6 @@ User → Planning Agent → Execution Agents → LLM
 ## 🔁 Full System Flow
 
 ```
-
 User Input
 ↓
 Memory Retrieval (ChromaDB)
@@ -227,7 +205,6 @@ Execution Agents
 Enhanced Answer
 ↓
 Memory Storage
-
 ```
 
 ---
@@ -257,11 +234,9 @@ Memory Storage
 ### Hybrid Advantage
 
 ```
-
 Quick Answer → Immediate
 Deep Analysis → Added Later
-
-````
+```
 
 ---
 
@@ -312,12 +287,12 @@ Deep Analysis → Added Later
 ## ▶️ Run Locally
 
 ```bash
-git clone https://github.com/<your-username>/streamgraph-ai.git
-cd streamgraph-ai
+git clone https://github.com/pathrey/StreamGraph-ai.git
+cd StreamGraph-ai
 
 pip install -r requirements.txt
 uvicorn main:app --reload
-````
+```
 
 ---
 
@@ -351,10 +326,3 @@ Building AI systems that don’t just respond—but plan, reason, and evolve in 
 * Smarter planning strategies
 * Memory ranking and filtering
 * Agent reasoning visualization
-
-```
-
----
-
-If anything still feels off, tell me—this time we’ll refine instead of restarting 👍
-```
